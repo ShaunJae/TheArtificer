@@ -1,0 +1,14 @@
+res://scenes/gem.tscn::47e58c7bd0b438b300a386dda5379c65::1794927824::res://.godot/exported/133200997/export-fa94d80c79443cafd97424b1f6456eb7-gem.scn
+res://scenes/gem_holder.tscn::7e63cef87e4b5a1a1f4f36423f2e8608::1794919201::res://.godot/exported/133200997/export-5da64d5a2da38259ad88b5a0de148888-gem_holder.scn
+res://scenes/GUI.tscn::d3b94b280ad7f1459c151fd5366299a0::1794930197::res://.godot/exported/133200997/export-29859a12af9ed02f04d40cb9eaec39dc-GUI.scn
+res://scenes/light.tscn::d8ae06f798e4d064f61824e1639432f9::1794714916::res://.godot/exported/133200997/export-b0aea88b8ef1670d05f27f642a2e0c0f-light.scn
+res://scenes/main.tscn::dd13346e45cda0f2204fe22aa9cddd86::1794929635::res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn
+res://scenes/person.tscn::83948f4b1756aa6ff39f2acdb3b47cb3::1794926758::res://.godot/exported/133200997/export-e991716fc9cd4f0bcab04235de9d9577-person.scn
+res://scenes/player.tscn::aed55043453ab0d2d27d4e1c74869b48::1794918492::res://.godot/exported/133200997/export-234fb6894ec6226e856ab7f825500d3d-player.scn
+res://scenes/scroll.tscn::2976dcdbec62deb2e1c9cf4b7c4e3156::1794923636::res://.godot/exported/133200997/export-8f56a64b7053159fe799288e83ccd8ee-scroll.scn
+res://scenes/scroll_holder.tscn::57b057575f9545b384fb10f992688fe3::1794924083::res://.godot/exported/133200997/export-59b32e0d6585dd1a7daa04be085e5fa6-scroll_holder.scn
+res://scenes/static_lamp.tscn::18559ef200a22a0672aa4a09ae114552::1794906173::res://.godot/exported/133200997/export-e8225487976c4e1baf4f9e7fc8e023b8-static_lamp.scn
+res://scenes/text_bubble.tscn::4129badd2c7fa435247c53949de920be::1794929019::res://.godot/exported/133200997/export-cc46fb143f21076160984bc57f5f2f9c-text_bubble.scn
+res://scenes/wand.tscn::aa208c5a4bd142935b40c347b52fd7f6::1794923718::res://.godot/exported/133200997/export-57d5caf7239048cc1dc9452084ca0ea7-wand.scn
+res://scenes/wand_holder.tscn::a50557868645d557b954f0f041fee6d2::1794923885::res://.godot/exported/133200997/export-8fe9b7cfa0c8c1533a00476e534037d3-wand_holder.scn
+res://scenes/world.tscn::554acfdfb7fedc01faa0502bc968e45a::1794927625::res://.godot/exported/133200997/export-6b9c1b1fd6ae6f795188dfdc89e222b0-world.scn
