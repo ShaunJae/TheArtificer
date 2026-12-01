@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bbhwtk5db7qi5"]
+
+[ext_resource type="PackedScene" uid="uid://dmvlvwyd6jkdv" path="res://Test/Objs/gem_holder.blend" id="1_d4gjo"]
+[ext_resource type="Script" uid="uid://c6vcmti60rio1" path="res://scripts/holder.gd" id="2_qxain"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="GemHolder" type="Node3D" unique_id=274263487]
+
+[node name="gem_holder" parent="." unique_id=1544897115 instance=ExtResource("1_d4gjo")]
+
+[node name="Slot1" type="StaticBody3D" parent="gem_holder" unique_id=1911463622 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, -0.35)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot1" unique_id=216908943]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot1" unique_id=7177443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Slot2" type="StaticBody3D" parent="gem_holder" unique_id=1140403862 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.35)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot2" unique_id=1523930619]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot2" unique_id=1164324992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Slot3" type="StaticBody3D" parent="gem_holder" unique_id=604408193 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, -0.35)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot3" unique_id=1705965584]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot3" unique_id=565785407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Slot4" type="StaticBody3D" parent="gem_holder" unique_id=1596704144 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, 0.15)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot4" unique_id=857541054]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot4" unique_id=567957847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Slot5" type="StaticBody3D" parent="gem_holder" unique_id=726855859 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.15)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot5" unique_id=286733332]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot5" unique_id=1407390637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Slot6" type="StaticBody3D" parent="gem_holder" unique_id=304574514 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.2, 0.15)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_qxain")
+accepted_item = "gem"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot6" unique_id=429485590]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="gem_holder/Slot6" unique_id=1979329743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)

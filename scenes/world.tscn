@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bti7m21yy1q5v"]
+
+[ext_resource type="PackedScene" uid="uid://bp8mpi0mg0l1t" path="res://Test/Objs/level.blend" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://b56mhnbpyutem" path="res://scenes/static_lamp.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://be0t6r6yx4cp4" path="res://Test/Objs/lectern.blend" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://cqkbslo18pkr5" path="res://Test/Objs/storage.blend" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bbhwtk5db7qi5" path="res://scenes/gem_holder.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://dlkxlhbx8vyx2" path="res://scenes/wand_holder.tscn" id="6_qfnet"]
+[ext_resource type="PackedScene" uid="uid://dsnqosttsvgxh" path="res://scenes/scroll_holder.tscn" id="7_i7141"]
+
+[sub_resource type="Environment" id="Environment_2jd3u"]
+background_mode = 2
+ambient_light_color = Color(0.29586658, 0.2958665, 0.2958665, 1)
+ambient_light_energy = 4.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
+size = Vector3(0.8, 0.6, 0.7)
+
+[node name="World" type="Node" unique_id=1592643717]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=464686862]
+environment = SubResource("Environment_2jd3u")
+
+[node name="level" parent="." unique_id=1172077648 instance=ExtResource("1_nnsk1")]
+
+[node name="StaticLamp" parent="." unique_id=2057533408 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8000002, 3.6000001, -0.3)
+
+[node name="StaticLamp2" parent="." unique_id=559948578 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7999997, 3.6000001, -0.3)
+
+[node name="StaticLamp3" parent="." unique_id=238403560 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4, 5)
+
+[node name="Lectern" type="StaticBody3D" parent="." unique_id=1836573164 groups=["Interactable"]]
+transform = Transform3D(0.2044961, 0, 0.97886735, 0, 1, 0, -0.97886735, 0, 0.2044961, -1.429968, 1.105524, 1.2345045)
+collision_layer = 4
+collision_mask = 4
+
+[node name="lectern" parent="Lectern" unique_id=889633136 instance=ExtResource("3_4wyf3")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lectern" unique_id=1752569716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30000007, -0.05000019)
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="storage" parent="." unique_id=1560145987 instance=ExtResource("4_k0juu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 6.3)
+
+[node name="storage2" parent="." unique_id=1989305118 instance=ExtResource("4_k0juu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2000003, 0, 6.3)
+
+[node name="GemHolder" parent="." unique_id=274263487 instance=ExtResource("5_71j4m")]
+transform = Transform3D(-1.0000005, -1.7763568e-15, 1.1920929e-07, 0, 1, 0, -1.1920929e-07, -8.881784e-16, -1.0000005, 5.500003, 1.2000005, 6.2000036)
+
+[node name="WandHolder" parent="." unique_id=596149963 instance=ExtResource("6_qfnet")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.50000006, 1.2, 6.2000003)
+
+[node name="ScrollHolder1" parent="." unique_id=345472392 instance=ExtResource("7_i7141")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 1.1329074)
+
+[node name="ScrollHolder2" parent="." unique_id=1952731752 instance=ExtResource("7_i7141")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 1.8329074)
+
+[node name="ScrollHolder3" parent="." unique_id=1614360006 instance=ExtResource("7_i7141")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 2.5329075)

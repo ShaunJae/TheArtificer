@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cakgg25a32oh5"]
+
+[ext_resource type="Script" uid="uid://b1ipkpu7nxy0i" path="res://scripts/person.gd" id="1_jf287"]
+[ext_resource type="PackedScene" uid="uid://cc3nwl3ajsmha" path="res://Test/Objs/person.blend" id="2_h4n5y"]
+[ext_resource type="PackedScene" uid="uid://cavnfrbd0v2jx" path="res://scenes/text_bubble.tscn" id="3_8487m"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jf287"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
+size = Vector3(1, 2, 1)
+
+[node name="Person" type="StaticBody3D" unique_id=1440118141 groups=["Interactable"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_jf287")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1667978615]
+transparent_bg = true
+size = Vector2i(224, 163)
+
+[node name="Control" parent="SubViewport" unique_id=1098497901 instance=ExtResource("3_8487m")]
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 163.0
+
+[node name="person" parent="." unique_id=855876791 instance=ExtResource("2_h4n5y")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=408433026]
+
+[node name="BubbleSprite" type="Sprite3D" parent="." unique_id=733639594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, 0)
+centered = false
+offset = Vector2(-224, 0)
+billboard = 2
+texture = SubResource("ViewportTexture_jf287")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=58856725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="LeaveLimer" type="Timer" parent="." unique_id=1101418147]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
+[connection signal="timeout" from="LeaveLimer" to="." method="_on_leave_limer_timeout"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bee2wlyltps5c"]
+
+[ext_resource type="Script" uid="uid://cy6d2ivb2no15" path="res://scripts/item.gd" id="1_rn5nb"]
+[ext_resource type="PackedScene" uid="uid://dch5e0emj2f8h" path="res://Test/Objs/scroll.blend" id="2_rn5nb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwn6t"]
+size = Vector3(0.45, 0.6, 0.1)
+
+[node name="Scroll" type="StaticBody3D" unique_id=224478794 groups=["Interactable"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_rn5nb")
+item_name = "scroll"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=998119816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27819744, 0)
+shape = SubResource("BoxShape3D_dwn6t")
+
+[node name="scroll" parent="." unique_id=143369602 instance=ExtResource("2_rn5nb")]

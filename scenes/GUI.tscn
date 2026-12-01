@@ -1,0 +1,384 @@
+[gd_scene format=3 uid="uid://dpw848vn5huro"]
+
+[ext_resource type="Script" uid="uid://bggof04dk5l46" path="res://scripts/gui.gd" id="1_5j4t3"]
+[ext_resource type="Texture2D" uid="uid://bfxctsn2m4b00" path="res://Test/Textures/coin.png" id="1_jbthi"]
+[ext_resource type="Texture2D" uid="uid://ctwmgco0g27b0" path="res://Test/Textures/scroll.png" id="3_tqy5q"]
+[ext_resource type="Texture2D" uid="uid://bvvbrjjyevg07" path="res://Test/Textures/wand.png" id="4_hywd1"]
+[ext_resource type="Texture2D" uid="uid://bhhfdkovr3yrp" path="res://Test/Textures/gem.png" id="5_cws7i"]
+[ext_resource type="Texture2D" uid="uid://sq815lr7pldp" path="res://Test/Textures/black.png" id="6_hywd1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2jd3u"]
+
+[node name="Control" type="Control" unique_id=437439865]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5j4t3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1943466688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1569810863]
+custom_maximum_size = Vector2(250, 64)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=555906773]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=946733425]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/MarginContainer" unique_id=1254078824]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_jbthi")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=617863482]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.58431375, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "1234"
+
+[node name="DayProgress" type="PanelContainer" parent="MarginContainer" unique_id=1385965432]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2jd3u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/DayProgress" unique_id=333487847]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="MarginContainer/DayProgress/VBoxContainer" unique_id=1284943165]
+layout_mode = 2
+text = "Day Progress"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/DayProgress/VBoxContainer" unique_id=1635375107]
+custom_minimum_size = Vector2(256, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="Label" type="Label" parent="MarginContainer/DayProgress/VBoxContainer/ProgressBar" unique_id=1170120433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shop" type="PanelContainer" parent="." unique_id=636740473]
+visible = false
+custom_minimum_size = Vector2(256, 384)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Shop" unique_id=1072500218]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer" unique_id=790122884]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+
+[node name="PanelContainer" type="PanelContainer" parent="Shop/VBoxContainer/MarginContainer" unique_id=872292239]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Shop/VBoxContainer/MarginContainer/PanelContainer" unique_id=1785131759]
+layout_mode = 2
+text = "Supply Ordering"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gem" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=113895249]
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/Gem" unique_id=354429400]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="TextureRect" type="TextureRect" parent="Shop/VBoxContainer/Gem/MarginContainer" unique_id=726092566]
+layout_mode = 2
+texture = ExtResource("5_cws7i")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/Gem" unique_id=1924700830]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="Shop/VBoxContainer/Gem/MarginContainer2" unique_id=1015441996]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Gem"
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/Gem" unique_id=1098053785]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/Gem/MarginContainer3" unique_id=2042414798]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$4"
+
+[node name="Wand" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=462069787]
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/Wand" unique_id=1209507277]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="TextureRect" type="TextureRect" parent="Shop/VBoxContainer/Wand/MarginContainer" unique_id=384312359]
+layout_mode = 2
+texture = ExtResource("4_hywd1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/Wand" unique_id=984161164]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="Shop/VBoxContainer/Wand/MarginContainer2" unique_id=974828200]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Wand"
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/Wand" unique_id=2053133814]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/Wand/MarginContainer3" unique_id=1243984088]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$5"
+
+[node name="Scroll Purchase" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=1776934831]
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/Scroll Purchase" unique_id=1566643374]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="TextureRect" type="TextureRect" parent="Shop/VBoxContainer/Scroll Purchase/MarginContainer" unique_id=1119670746]
+layout_mode = 2
+texture = ExtResource("3_tqy5q")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/Scroll Purchase" unique_id=557066295]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="Shop/VBoxContainer/Scroll Purchase/MarginContainer2" unique_id=1099830869]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Scroll"
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/Scroll Purchase" unique_id=1004439091]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/Scroll Purchase/MarginContainer3" unique_id=628273039]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$7"
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer" unique_id=1760213385]
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Place Order for $0
+Exit to cancel"
+
+[node name="Intro" type="PanelContainer" parent="." unique_id=64669483]
+custom_minimum_size = Vector2(350, 307.2)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Intro" unique_id=1627726337]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Intro/MarginContainer" unique_id=487308778]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Intro/MarginContainer/VBoxContainer" unique_id=179407130]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Artificer Shop"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Intro/MarginContainer/VBoxContainer" unique_id=2129348988]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Order deliveries and manage your stock. Interact with customers and deliver their orders.
+Use your shelves and racks for storage of purchased items.
+
+WASD to move
+E to interact (pickup, shop, give)
+TAB to release mouse"
+
+[node name="Label2" type="Label" parent="Intro/MarginContainer/VBoxContainer" unique_id=1031629081]
+layout_mode = 2
+text = "Press E to continue"
+horizontal_alignment = 1
+
+[node name="Fade" type="TextureRect" parent="." unique_id=1437005847]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_hywd1")
+
+[node name="DayComplete" type="Label" parent="." unique_id=354222091]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -192.0
+offset_right = 112.0
+offset_bottom = -147.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Day Complete!"
+
+[node name="Gameover" type="PanelContainer" parent="." unique_id=1153244347]
+visible = false
+custom_minimum_size = Vector2(400, 250)
+custom_maximum_size = Vector2(400, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Gameover" unique_id=411220006]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Gameover/MarginContainer" unique_id=2031780823]
+layout_mode = 2
+text = "Congratulations on completing all three days! It's not meant to be hard but the goal is to add tool crafting that you can then sell, different gem qualities you get when buying, etc.
+
+Three days is all there is. More customer dialog will come soon and is to effect the outcomes of the world outside. The player is just an observer.
+
+Thank you for playing!!!"
+
+[connection signal="pressed" from="Shop/VBoxContainer/Gem/MarginContainer3/Button" to="." method="add_gem"]
+[connection signal="pressed" from="Shop/VBoxContainer/Wand/MarginContainer3/Button" to="." method="add_wand"]
+[connection signal="pressed" from="Shop/VBoxContainer/Scroll Purchase/MarginContainer3/Button" to="." method="add_scroll"]
+[connection signal="pressed" from="Shop/VBoxContainer/Button" to="." method="send_order"]

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cn0iyvx05cs0u"]
+
+[ext_resource type="PackedScene" uid="uid://cnk4kiq3bali4" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bti7m21yy1q5v" path="res://scenes/world.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://gsfay272fysw" path="res://scripts/shop_counter.gd" id="3_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cc3nwl3ajsmha" path="res://Test/Objs/person.blend" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://u83so8nh26q0" path="res://scenes/wand.tscn" id="3_o6xl0"]
+[ext_resource type="Script" uid="uid://pfvb86p734ji" path="res://scripts/world_exit.gd" id="4_choun"]
+[ext_resource type="Script" uid="uid://ci7hegqbj1qid" path="res://scripts/customer_spawn.gd" id="4_ya4ey"]
+[ext_resource type="Script" uid="uid://cc2bvihd4q8be" path="res://scripts/mailman_spot.gd" id="5_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://cakgg25a32oh5" path="res://scenes/person.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dpw848vn5huro" path="res://scenes/GUI.tscn" id="6_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://s4fo8n6h6tvy" path="res://scenes/gem.tscn" id="8_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://bee2wlyltps5c" path="res://scenes/scroll.tscn" id="8_tipki"]
+[ext_resource type="Script" uid="uid://ykpysx1jm7k1" path="res://scripts/mailman.gd" id="12_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://cavnfrbd0v2jx" path="res://scenes/text_bubble.tscn" id="12_trceg"]
+[ext_resource type="PackedScene" uid="uid://cg2upqem0ywl3" path="res://Test/Objs/item_crate.blend" id="16_jbj1t"]
+[ext_resource type="Script" uid="uid://bb7f25ackgxu7" path="res://scripts/item_crate.gd" id="17_muem4"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_2jd3u"]
+vertices = PackedVector3Array(-4.4, 0.5, -4.2999997, -3.6, 0.5, -4.5, -3.4, 0.5, -4.9, -3.4, 0.5, -9.5, -9.5, 0.5, -9.5, -9.5, 0.5, -3.2999997, -4.5, 0.5, -3.2999997, -1.5, 0.5, -4.6, -1.5, 0.5, -4, -1.3999996, 0.5, -4, -1.3999996, 0.5, -4.6, -1.8999996, 0.5, -5, -1.1999998, 0.5, -4.9, 0.40000057, 0.5, -4.9, 0.5, 0.5, -9.5, 0.6999998, 0.5, -4.5, 1.3000002, 0.5, -4.5, 1.4000006, 0.5, -9.5, 7.6000004, 0.5, -0.19999981, 7.6000004, 0.5, 0.40000057, 9.5, 0.5, 0.3000002, 7.200001, 0.5, -0.5999994, 2.1999998, 0.5, -4.5, 2.6000004, 0.5, -4.1, 9.5, 0.5, -9.5, 2.6000004, 0.5, -0.5999994, -1.5, 0.5, -3.4, -1.3999996, 0.5, -3.2999997, -1.8999996, 0.5, -1.5, -1, 0.5, -2.9, -1.8000002, 0.5, -3, -3.2999997, 0.5, -3, -2.4, 0.5, -1.0999994, -2.4, 0.5, 3, -2.1, 0.5, 2.9000006, -2.5, 0.5, 2.4000006, -2.5, 0.5, 3.3000002, -3.2999997, 0.5, 3.3000002, 1.3000002, 0.5, -3.2999997, 0.6000004, 0.5, -3.2999997, 0.19999981, 0.5, -2.9, 1.3000002, 0.5, -1.5, -9.5, 0.5, 3.4000006, -4.5, 0.5, 3.4000006, -1.5, 1.5, -0.5, -1.5, 1.5, -0.09999943, -1.0999994, 1.5, -0.39999962, 7.6000004, 0.5, 6.6000004, 9.5, 0.5, 6.700001, -0.8999996, 0.5, 2.6999998, -0.8999996, 0.5, 2.9000006, -0.5, 0.5, 3.1000004, -0.39999962, 0.5, 2.3000002, -0.3000002, 0.5, 3.8000002, -0.3000002, 0.5, 6.300001, 6.300001, 0.5, 6.300001, -0.39999962, 0.5, 0.6000004, 6.300001, 0.5, 0.6999998, -0.6999998, 0.5, 9.5, -0.5999994, 0.5, 7.6000004, -1.1999998, 0.5, 7.6000004, -1.5999994, 0.5, 7.200001, -1.5999994, 0.5, 4.6000004, -4.1, 0.5, 4.6000004, -4.5, 0.5, 4.2, -9.5, 0.5, 9.5, 7.6000004, 0.5, 7.200001, 7.3999996, 0.5, 7.5, 6.6000004, 0.5, 7.6000004, 6.700001, 0.5, 9.5, 9.5, 0.5, 9.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(0, 6, 5), PackedInt32Array(10, 9, 7), PackedInt32Array(7, 9, 8), PackedInt32Array(11, 2, 3), PackedInt32Array(10, 7, 12), PackedInt32Array(12, 7, 11), PackedInt32Array(12, 11, 13), PackedInt32Array(13, 11, 14), PackedInt32Array(14, 11, 3), PackedInt32Array(15, 13, 16), PackedInt32Array(16, 13, 14), PackedInt32Array(16, 14, 17), PackedInt32Array(20, 19, 18), PackedInt32Array(20, 18, 21), PackedInt32Array(22, 16, 17), PackedInt32Array(22, 17, 23), PackedInt32Array(23, 17, 21), PackedInt32Array(21, 17, 20), PackedInt32Array(20, 17, 24), PackedInt32Array(25, 23, 21), PackedInt32Array(8, 9, 26), PackedInt32Array(26, 9, 27), PackedInt32Array(29, 28, 30), PackedInt32Array(30, 28, 32), PackedInt32Array(30, 32, 31), PackedInt32Array(30, 26, 27), PackedInt32Array(35, 34, 33), PackedInt32Array(29, 30, 27), PackedInt32Array(33, 36, 35), PackedInt32Array(35, 36, 37), PackedInt32Array(39, 38, 40), PackedInt32Array(40, 38, 41), PackedInt32Array(29, 40, 28), PackedInt32Array(28, 40, 41), PackedInt32Array(35, 37, 32), PackedInt32Array(32, 37, 31), PackedInt32Array(5, 6, 42), PackedInt32Array(42, 6, 43), PackedInt32Array(46, 45, 44), PackedInt32Array(19, 20, 47), PackedInt32Array(47, 20, 48), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 52), PackedInt32Array(55, 54, 53), PackedInt32Array(52, 53, 51), PackedInt32Array(52, 56, 53), PackedInt32Array(53, 56, 57), PackedInt32Array(53, 57, 55), PackedInt32Array(60, 59, 58), PackedInt32Array(58, 61, 60), PackedInt32Array(63, 62, 61), PackedInt32Array(63, 61, 64), PackedInt32Array(64, 61, 58), PackedInt32Array(64, 58, 42), PackedInt32Array(42, 58, 65), PackedInt32Array(42, 43, 64), PackedInt32Array(66, 47, 48), PackedInt32Array(69, 68, 67), PackedInt32Array(66, 48, 67), PackedInt32Array(67, 48, 70), PackedInt32Array(67, 70, 69), PackedInt32Array(59, 68, 58), PackedInt32Array(58, 68, 69)]
+cell_size = 0.1
+region_min_size = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fudht"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
+size = Vector3(1.4, 3, 0.2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_nrpn5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkv2x"]
+size = Vector3(1, 2, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1235187550]
+
+[node name="Player" parent="." unique_id=1294130772 instance=ExtResource("1_o5qli")]
+collision_layer = 3
+collision_mask = 3
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=669687875]
+navigation_mesh = SubResource("NavigationMesh_2jd3u")
+
+[node name="World" parent="NavigationRegion3D" unique_id=1592643717 instance=ExtResource("2_0wfyh")]
+
+[node name="DoorFunnel" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1748759101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/DoorFunnel" unique_id=654921739]
+shape = SubResource("BoxShape3D_fudht")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="NavigationRegion3D/DoorFunnel" unique_id=70720541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0)
+shape = SubResource("BoxShape3D_fudht")
+
+[node name="ShopCounter" type="Node3D" parent="." unique_id=836099047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+script = ExtResource("3_85g3d")
+
+[node name="CustomerSpawn" type="Node3D" parent="." unique_id=1847264120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8134174, 2.3841858e-07, -6.757939)
+script = ExtResource("4_ya4ey")
+
+[node name="MailmanSpot" type="Node3D" parent="." unique_id=1500661263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8798773, 1.1920929e-07, 0.9665313)
+script = ExtResource("5_jkv2x")
+
+[node name="WorldExit" type="Node3D" parent="." unique_id=1492245351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.929558, 0, -4.5697603)
+script = ExtResource("4_choun")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=500239026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.3, -4)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1412898716]
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="Wand" parent="." unique_id=224478794 instance=ExtResource("3_o6xl0")]
+transform = Transform3D(-0.30070055, 0.9537186, 4.1688363e-08, 0, -4.371139e-08, 1, 0.9537186, 0.30070055, 1.3144038e-08, 1.2640694, 1.1999998, -0.4467001)
+
+[node name="Gem" parent="." unique_id=179911572 instance=ExtResource("8_jbj1t")]
+transform = Transform3D(0.3513213, 0.9362548, 4.0925002e-08, 0, -4.3711385e-08, 1, 0.9362548, -0.3513213, -1.5356743e-08, -0.9718224, 1.2464498, -0.31930912)
+
+[node name="Person" parent="." unique_id=2042497087 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Control" parent="." unique_id=437439865 instance=ExtResource("6_o6xl0")]
+
+[node name="Scroll" parent="." unique_id=28365410 instance=ExtResource("8_tipki")]
+transform = Transform3D(-0.8570172, -0.17006828, 0.48641366, 0, 0.94396514, 0.33004525, -0.51528776, 0.28285447, -0.80899435, -1.3740071, 1.6396588, 3.8211892)
+
+[node name="Mailman" type="StaticBody3D" parent="." unique_id=1599128654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9612846, 0, -3.5883121)
+script = ExtResource("12_a8y0u")
+
+[node name="SubViewport" type="SubViewport" parent="Mailman" unique_id=1439319771]
+transparent_bg = true
+size = Vector2i(224, 163)
+
+[node name="Control" parent="Mailman/SubViewport" unique_id=1098497901 instance=ExtResource("12_trceg")]
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 163.0
+
+[node name="person" parent="Mailman" unique_id=855876791 instance=ExtResource("3_jyhfs")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Mailman" unique_id=283209176]
+
+[node name="BubbleSprite" type="Sprite3D" parent="Mailman" unique_id=236855894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, 0)
+centered = false
+offset = Vector2(-224, 0)
+billboard = 2
+texture = SubResource("ViewportTexture_nrpn5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mailman" unique_id=571437585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_jkv2x")
+
+[node name="LeaveLimer" type="Timer" parent="Mailman" unique_id=608413251]
+wait_time = 5.0
+one_shot = true
+
+[node name="item_crate" parent="." unique_id=1686742922 instance=ExtResource("16_jbj1t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.3000002, 0, 3)
+script = ExtResource("17_muem4")
+
+[connection signal="target_reached" from="Mailman/NavigationAgent3D" to="Mailman" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="timeout" from="Mailman/LeaveLimer" to="Mailman" method="_on_leave_limer_timeout"]

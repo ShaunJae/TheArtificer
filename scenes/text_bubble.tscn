@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cavnfrbd0v2jx"]
+
+[ext_resource type="Script" uid="uid://f4cppq4im78j" path="res://scripts/text_bubble.gd" id="1_nrpn5"]
+
+[node name="Control" type="Control" unique_id=1098497901 node_paths=PackedStringArray("label")]
+layout_mode = 3
+offset_left = -224.0
+offset_top = -163.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_nrpn5")
+label = NodePath("PanelContainer/MarginContainer/RichTextLabel")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=950605205]
+custom_minimum_size = Vector2(180, 70)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=2037788903]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer" unique_id=1553026692]
+layout_mode = 2
+text = "123"
+fit_content = true
+scroll_active = false

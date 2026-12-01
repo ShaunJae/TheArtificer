@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ejxdp38icem2"]
+
+[ext_resource type="Script" uid="uid://b7klocjiuq17s" path="res://scripts/light.gd" id="1_2e2gu"]
+[ext_resource type="PackedScene" uid="uid://id06mgaf6n2m" path="res://Test/Objs/rope.blend" id="1_24oxn"]
+
+[node name="Light" type="Node3D" unique_id=298304638]
+script = ExtResource("1_2e2gu")
+
+[node name="Anchor" type="StaticBody3D" parent="." unique_id=1664750936]
+
+[node name="JoinAnchor" type="PinJoint3D" parent="." unique_id=1272494945]
+
+[node name="RopeUpper" parent="." unique_id=619410514 instance=ExtResource("1_24oxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="JointMiddle" type="PinJoint3D" parent="." unique_id=149589559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+
+[node name="RopeLower" parent="." unique_id=758491145 instance=ExtResource("1_24oxn")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 0, -0.90000004, 0)
+
+[node name="JointLamp" type="PinJoint3D" parent="." unique_id=732557093]
+
+[node name="Lamp" type="RigidBody3D" parent="." unique_id=1713058531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lamp" unique_id=1832857862]

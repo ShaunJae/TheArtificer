@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dlkxlhbx8vyx2"]
+
+[ext_resource type="PackedScene" uid="uid://psybyhdd76b0" path="res://Test/Objs/wand_holder.blend" id="2_bs55x"]
+[ext_resource type="Script" uid="uid://c6vcmti60rio1" path="res://scripts/holder.gd" id="2_oy17i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oy17i"]
+size = Vector3(1.75, 0.3, 0.4)
+
+[node name="WandHolder" type="Node3D" unique_id=274263487]
+
+[node name="Slot1" type="StaticBody3D" parent="." unique_id=1911463622 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_oy17i")
+accepted_item = "wand"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot1" unique_id=216908943]
+shape = SubResource("BoxShape3D_oy17i")
+
+[node name="PlaceLocation" type="Node3D" parent="Slot1" unique_id=1787526622]
+transform = Transform3D(-0.018952297, 0.99959224, 0.021352053, -0.88172996, -0.026778368, 0.47099414, 0.47137392, -0.009900301, 0.88187784, 0, 0.027166776, 0.011933446)
+
+[node name="Slot2" type="StaticBody3D" parent="." unique_id=1140403862 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.1)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_oy17i")
+accepted_item = "wand"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot2" unique_id=461637718]
+shape = SubResource("BoxShape3D_oy17i")
+
+[node name="PlaceLocation" type="Node3D" parent="Slot2" unique_id=1353306511]
+transform = Transform3D(-0.018952297, 0.99959224, 0.021352053, -0.88172996, -0.026778368, 0.47099414, 0.47137392, -0.009900301, 0.88187784, 0, 0.027166776, 0.011933446)
+
+[node name="Slot3" type="StaticBody3D" parent="." unique_id=604408193 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.3)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_oy17i")
+accepted_item = "wand"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot3" unique_id=2095087365]
+shape = SubResource("BoxShape3D_oy17i")
+
+[node name="PlaceLocation" type="Node3D" parent="Slot3" unique_id=989509007]
+transform = Transform3D(-0.018952297, 0.99959224, 0.021352053, -0.88172996, -0.026778368, 0.47099414, 0.47137392, -0.009900301, 0.88187784, 0, 0.027166776, 0.011933446)
+
+[node name="wand_holder" parent="." unique_id=254508647 instance=ExtResource("2_bs55x")]
