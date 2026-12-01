@@ -15,7 +15,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, -0.35)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot1" unique_id=216908943]
 shape = SubResource("BoxShape3D_2jd3u")
@@ -28,7 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.35)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot2" unique_id=1523930619]
 shape = SubResource("BoxShape3D_2jd3u")
@@ -41,7 +41,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, -0.35)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot3" unique_id=1705965584]
 shape = SubResource("BoxShape3D_2jd3u")
@@ -54,7 +54,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, 0.15)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot4" unique_id=857541054]
 shape = SubResource("BoxShape3D_2jd3u")
@@ -67,7 +67,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.15)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot5" unique_id=286733332]
 shape = SubResource("BoxShape3D_2jd3u")
@@ -80,7 +80,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.2, 0.15)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("2_qxain")
-accepted_item = "gem"
+accepted_item = Array[String](["gem"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="gem_holder/Slot6" unique_id=429485590]
 shape = SubResource("BoxShape3D_2jd3u")

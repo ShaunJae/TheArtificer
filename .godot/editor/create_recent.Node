@@ -1,3 +1,11 @@
+DirectionalLight3D
+Timer
+Label3D
+TextureRect
+CollisionShape3D
+WandStation
+ChipStation
+Station
 MarginContainer
 RichTextLabel
 PanelContainer
@@ -5,10 +13,3 @@ Node3D
 StaticBody3D
 Button
 Label
-TextureRect
-ProgressBar
-VBoxContainer
-Control
-CollisionShape3D
-HBoxContainer
-Timer

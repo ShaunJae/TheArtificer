@@ -1,11 +1,34 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v4.1.63",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
 	"scene":0,
 	"scenes":[
 		{
+			"extras":{
+				"td":{
+					"units":0,
+					"texture_size":0,
+					"selected_faces":1,
+					"checker_method":1,
+					"checker_type":0,
+					"checker_uv_scale":"1.0",
+					"density_set":"1.28",
+					"set_method":0,
+					"rescale_anchor":0,
+					"select_mode":0,
+					"select_type":0,
+					"select_value":"1.0",
+					"select_threshold":"0.1",
+					"bake_vc_mode":0,
+					"bake_vc_auto_min_max":1,
+					"bake_vc_min_td":"0.64",
+					"bake_vc_max_td":"10.24",
+					"bake_vc_show_gradient":0,
+					"initialized":1
+				}
+			},
 			"name":"Scene",
 			"nodes":[
 				0
@@ -24,12 +47,11 @@
 			"name":"Material",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.03495663031935692,
-					0.14937271177768707,
-					0.8001489639282227,
+					0.19589951634407043,
+					0.025940842926502228,
+					0.2773652970790863,
 					1
 				],
-				"metallicFactor":0.7244094610214233,
 				"roughnessFactor":0.24803149700164795
 			}
 		}

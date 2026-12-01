@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://bti7m21yy1q5v"]
 
 [ext_resource type="PackedScene" uid="uid://bp8mpi0mg0l1t" path="res://Test/Objs/level.blend" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://dd24uadym03r1" path="res://scenes/chip_station.tscn" id="2_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://b56mhnbpyutem" path="res://scenes/static_lamp.tscn" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://be0t6r6yx4cp4" path="res://Test/Objs/lectern.blend" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://dx6f4n7hiag0v" path="res://scenes/wand_station.tscn" id="3_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://cqkbslo18pkr5" path="res://Test/Objs/storage.blend" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://bbhwtk5db7qi5" path="res://scenes/gem_holder.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://dlkxlhbx8vyx2" path="res://scenes/wand_holder.tscn" id="6_qfnet"]
 [ext_resource type="PackedScene" uid="uid://dsnqosttsvgxh" path="res://scenes/scroll_holder.tscn" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://dlvvdykut0ny7" path="res://Test/Objs/table.blend" id="8_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://o3l46wva082p" path="res://Test/Objs/outside.blend" id="11_e3hyu"]
 
 [sub_resource type="Environment" id="Environment_2jd3u"]
 background_mode = 2
@@ -49,11 +53,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 6.3)
 [node name="storage2" parent="." unique_id=1989305118 instance=ExtResource("4_k0juu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2000003, 0, 6.3)
 
-[node name="GemHolder" parent="." unique_id=274263487 instance=ExtResource("5_71j4m")]
+[node name="GemHolder" parent="." unique_id=1389062371 instance=ExtResource("5_71j4m")]
 transform = Transform3D(-1.0000005, -1.7763568e-15, 1.1920929e-07, 0, 1, 0, -1.1920929e-07, -8.881784e-16, -1.0000005, 5.500003, 1.2000005, 6.2000036)
+
+[node name="GemHolder2" parent="." unique_id=1404745123 instance=ExtResource("5_71j4m")]
+transform = Transform3D(-1.0000005, -1.7763568e-15, 1.1920929e-07, 0, 1, 0, -1.1920929e-07, -8.881784e-16, -1.0000005, 4.900003, 0.20000052, 6.2000036)
 
 [node name="WandHolder" parent="." unique_id=596149963 instance=ExtResource("6_qfnet")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.50000006, 1.2, 6.2000003)
+
+[node name="WandHolder2" parent="." unique_id=316738255 instance=ExtResource("6_qfnet")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, 0.20000005, 6.2000003)
 
 [node name="ScrollHolder1" parent="." unique_id=345472392 instance=ExtResource("7_i7141")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 1.1329074)
@@ -63,3 +73,23 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95
 
 [node name="ScrollHolder3" parent="." unique_id=1614360006 instance=ExtResource("7_i7141")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 2.5329075)
+
+[node name="table" parent="." unique_id=177171839 instance=ExtResource("8_4mrxx")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.4, 0, 0.7)
+
+[node name="table2" parent="." unique_id=1396942432 instance=ExtResource("8_4mrxx")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.3999999, 0, 0.7)
+
+[node name="ChipStation" parent="." unique_id=274263487 instance=ExtResource("2_7r4gi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.2, 0.5)
+
+[node name="WandStation" parent="." unique_id=1332229588 instance=ExtResource("3_w7kh3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.2, 0.5)
+
+[node name="outside" parent="." unique_id=1519408142 instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19084358, 0, -9.901184)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1908678022]
+transform = Transform3D(0.64665174, 0.6504142, -0.39850068, 0.2850163, 0.2785608, 0.91715294, 0.70753604, -0.7066578, -0.005246781, 0, 11.425439, 0)
+light_energy = 0.67
+shadow_enabled = true

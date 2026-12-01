@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b7mdmv3dflwja"]
+
+[ext_resource type="Script" uid="uid://cy6d2ivb2no15" path="res://scripts/item.gd" id="1_ld7er"]
+[ext_resource type="PackedScene" uid="uid://b61btk82y6fmr" path="res://Test/Objs/stick.blend" id="2_ld7er"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2jd3u"]
+height = 0.90000004
+radius = 0.1
+
+[node name="Stick" type="StaticBody3D" unique_id=224478794 groups=["Interactable"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_ld7er")
+item_name = "stick"
+
+[node name="stick" parent="." unique_id=1693369511 instance=ExtResource("2_ld7er")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=998119816]
+shape = SubResource("CylinderShape3D_2jd3u")

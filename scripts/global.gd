@@ -68,7 +68,7 @@ func spawn_order(order : Array[String]):
 			new_item.position += Vector3(randf_range(-.75,.75), randf_range(0.1, 0.5), randf_range(-.4,.4))
 			new_item.rotation_degrees += Vector3(randf_range(0,360), randf_range(0,360), randf_range(0,360))
 		if item == "wand":
-			var new_item : Node3D = preload("res://scenes/wand.tscn").instantiate()
+			var new_item : Node3D = preload("res://scenes/stick.tscn").instantiate()
 			Global.item_crate.add_child(new_item)
 			new_item.position += Vector3(randf_range(-.75,.75), randf_range(0.1, 0.5), randf_range(-.4,.4))
 			new_item.rotation_degrees += Vector3(randf_range(0,360), randf_range(0,360), randf_range(0,360))

@@ -25,7 +25,6 @@ func _input(event: InputEvent) -> void:
 			pickup_ray.force_raycast_update()
 			var collider : CollisionObject3D = pickup_ray.get_collider()
 			if collider != null:
-				print(collider)
 				if collider is Item and held_item == null:
 					held_item = collider
 					held_item.reparent(hand_position)
@@ -40,21 +39,30 @@ func _input(event: InputEvent) -> void:
 				if collider.name == "Lectern":
 					Global.gui.toggle_shop()
 				if collider is Holder:
-					print(held_item)
-					print(collider.held_item)
-					if held_item != null and held_item.item_name == collider.accepted_item and collider.held_item == null:
+					if held_item != null and (collider.accepted_item.has(held_item.item_name) or collider.accepted_item.has("any")) and collider.held_item == null:
 						held_item.reparent(collider.place_location)
 						held_item.rotation = Vector3.ZERO
 						held_item.position = Vector3.ZERO
 						collider.held_item = held_item
+						collider.it_changed()
 						held_item = null
 					elif held_item == null and collider.held_item != null:
-						print(32423423)
 						collider.held_item.reparent(hand_position)
 						held_item = collider.held_item
 						collider.held_item = null
 						held_item.rotation = Vector3.ZERO
 						held_item.position = Vector3.ZERO
+		if event.keycode == KEY_ENTER and event.is_released():
+			pickup_ray.force_raycast_update()
+			var collider : CollisionObject3D = pickup_ray.get_collider()
+			if collider != null:
+				if collider is Station:
+					if collider is ChipStation:
+						if collider.holder.held_item != null and collider.holder.held_item.chips_remaining > 0:
+							collider.holder.held_item.chip_item()
+							collider.update_text()
+					if collider is WandStation:
+						collider.combine_items()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -62,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.

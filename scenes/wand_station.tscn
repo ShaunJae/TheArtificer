@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dx6f4n7hiag0v"]
+
+[ext_resource type="Script" uid="uid://bflcydcluvf3i" path="res://scenes/wand_station.gd" id="1_uluo7"]
+[ext_resource type="Script" uid="uid://c6vcmti60rio1" path="res://scripts/holder.gd" id="2_uluo7"]
+[ext_resource type="PackedScene" uid="uid://dlf4epui33fh" path="res://Test/Objs/wand_station.blend" id="3_uwpto"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
+size = Vector3(0.8, 0.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6h0i"]
+size = Vector3(0.4, 0.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4lyae"]
+size = Vector3(1.6, 0.2, 0.8)
+
+[node name="WandStation" type="StaticBody3D" unique_id=901344800]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_uluo7")
+metadata/_custom_type_script = "uid://bflcydcluvf3i"
+
+[node name="Slot1" type="StaticBody3D" parent="." unique_id=1911463622 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.3, 0)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_uluo7")
+accepted_item = Array[String](["stick"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot1" unique_id=216908943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 5.9604645e-08, -0.049999997)
+shape = SubResource("BoxShape3D_2jd3u")
+
+[node name="PlaceLocation" type="Node3D" parent="Slot1" unique_id=7177443]
+transform = Transform3D(0.09148286, 0.9939328, 0.061061516, -0.5551589, -4.4703484e-08, 0.8317443, 0.82669795, -0.109989196, 0.55179065, 0, -0.050000012, 0)
+
+[node name="Slot2" type="StaticBody3D" parent="." unique_id=1862918925 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("2_uluo7")
+accepted_item = Array[String](["gem"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot2" unique_id=1064444314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9604645e-08, -0.049999997)
+shape = SubResource("BoxShape3D_d6h0i")
+
+[node name="PlaceLocation" type="Node3D" parent="Slot2" unique_id=1085251786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050000012, 0)
+
+[node name="wand_station" parent="." unique_id=1538557028 instance=ExtResource("3_uwpto")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1289203290 groups=["Station"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.099999994, 0.099999994)
+shape = SubResource("BoxShape3D_4lyae")
+
+[node name="Button" type="Label3D" parent="." unique_id=486137185]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.1, 0.3)
+text = "Combine Stick & Gem"
+font_size = 24
+
+[node name="WandStation" type="Label3D" parent="." unique_id=1302685290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.2)
+text = "Wand Station"

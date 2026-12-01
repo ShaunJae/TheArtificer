@@ -57,7 +57,10 @@ func day_transition():
 	tween.tween_property($DayComplete, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.5)
 	tween.tween_property($Fade, "modulate", Color(0,0,0,0), 1)
 	Global.served = 0
-	Global.day_customers = Global.day_customer_counts[Global.day]
+	if Global.day > Global.day_customer_counts.size():
+		Global.day_customers = 9
+	else:
+		Global.day_customers = Global.day_customer_counts[Global.day]
 	update_progress(0, Global.day_customer_counts[Global.day])
 
 var order : Array[String] = []
@@ -70,7 +73,7 @@ func add_gem() -> void:
 	
 func add_wand() -> void:
 	order.append("wand")
-	total_cost += 5
+	total_cost += 2
 	$Shop/VBoxContainer/Button.text = "Place Order for $" + str(total_cost) + "\nExit to cancel"
 
 func add_scroll() -> void:

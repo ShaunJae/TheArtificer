@@ -3,7 +3,11 @@ class_name Person extends Interactable
 @onready var nav_agent : NavigationAgent3D = $NavigationAgent3D
 @onready var text_bubble : TextBubble = $SubViewport/Control
 
+@onready var money_popup : PackedScene = preload("res://scenes/money_notif.tscn")
+
 var goal_position : Node3D = null
+
+var attributes : Array[float] = [0.5, 0.5, 0.5]
 
 var is_moving : bool = false
 var wants = "wand"
@@ -15,20 +19,64 @@ func _ready() -> void:
 	var rand_chance = randf()
 	if rand_chance < .5:
 		wants = "gem"
-	elif rand_chance < .8:
+	elif rand_chance < .85:
 		wants = "wand"
 	elif rand_chance < 1:
 		wants = "scroll"
+	
+	var desire : float = 1
+	var attr_to_add : Array[int] = [0, 1, 2]
+	
+	var choice : int = attr_to_add.pick_random()
+	attr_to_add.erase(choice)
+	attributes[choice] = desire * randf()
+	desire -= attributes[choice]
+	
+	choice = attr_to_add.pick_random()
+	attr_to_add.erase(choice)
+	attributes[choice] = desire * randf()
+	desire -= attributes[choice]
+	
+	choice = attr_to_add.pick_random()
+	attr_to_add.erase(choice)
+	attributes[choice] = desire
+	desire -= attributes[choice]
+
+func get_pre_line():
+	if attributes.max() < 0.4:
+		return [""].pick_random()
+	if attributes[0] == attributes.max():
+		return ["The warmth of your lamps are soothing.", "You could use a fireplace in here."].pick_random()
+	if attributes[1] == attributes.max():
+		return ["The weather is quite beautiful today.", "More sunlight would do here well."].pick_random()
+	if attributes[2] == attributes.max():
+		return ["Time passes us by sir.", " I need to cast an ice spell."].pick_random()
+	pass
+
+func calc_gold_multiplier(item : Item):
+	if ["wand", "gem"].has(item.name):
+		return 1
+	var distance : float = sqrt(pow(attributes[0] - item.attributes[0], 2) + pow(attributes[1] - item.attributes[1], 2) + pow(attributes[2] - item.attributes[2], 2))
+	print(1+clampf(tanh(4*(-distance+0.5)), -.25, 1))
+	return 1+clampf(tanh(4*(-distance+0.5)), -.25, 1)
 
 func take_item(item : Item) -> bool:
 	if item.item_name == wants:
 		text_bubble.write_text("Thanks heres some gold!")
+		var money_amount : int 
 		if wants == "gem":
-			Global.change_coins(randi_range(3,7)) #4 cost
+			money_amount = round(randi_range(3,5) * calc_gold_multiplier(item))
+			Global.change_coins(money_amount) #4 cost
 		if wants == "wand":
-			Global.change_coins(randi_range(6,9)) #5 cost
+			money_amount = round(randi_range(5,7) * calc_gold_multiplier(item))
+			Global.change_coins(money_amount) #6 cost
 		if wants == "scroll":
-			Global.change_coins(randi_range(7,13)) #7 cost
+			money_amount = randi_range(6,14)
+			Global.change_coins(money_amount) #7 cost
+		var new_money_popup : Label3D = money_popup.instantiate()
+		get_tree().root.add_child(new_money_popup)
+		new_money_popup.global_position = global_position + Vector3.UP * 1.5 + Vector3.LEFT * -1
+		new_money_popup.text = "+$" + str(money_amount)
 		$LeaveLimer.start()
 		Global.change_customer_count(1)
 		Global.customer_done()
@@ -42,7 +90,7 @@ func new_goal(node : Node3D):
 	nav_agent.target_position = goal_position.global_position
 
 func reached_counter():
-	text_bubble.write_text("Hello Artificer, may I get a " + wants + " please?") #"Can I get a " + wants + " with extra POOP?" 
+	text_bubble.write_text(get_pre_line() + " May I get a " + wants + " please?") #"Can I get a " + wants + " with extra POOP?" 
 	text_bubble.visible = true
 	Global.person_at_counter = self
 

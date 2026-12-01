@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c64q0x273oxuw"]
+
+[ext_resource type="Script" uid="uid://7aweul6mycm8" path="res://scripts/money_notif.gd" id="1_lfawm"]
+
+[node name="Coins" type="Label3D" unique_id=1199770091]
+billboard = 2
+text = "+$0"
+font_size = 64
+script = ExtResource("1_lfawm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1570899299]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
