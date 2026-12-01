@@ -12,6 +12,7 @@ size = Vector3(0.5, 0.6, 0.2)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_jxju0")
+accepted_item = Array[String](["scroll"])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Slot1" unique_id=216908943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
