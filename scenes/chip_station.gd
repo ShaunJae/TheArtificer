@@ -13,7 +13,7 @@ func update_text():
 	red_label.text = str(roundf(holder.held_item.attributes[0]*100)/100)
 	green_label.text = str(roundf(holder.held_item.attributes[1]*100)/100)
 	blue_label.text = str(roundf(holder.held_item.attributes[2]*100)/100)
-	chips.text = "Chips remaining: " + str(holder.held_item.chips_remaining)
+	chips.text = "Chips remaining: " + str(holder.held_item.chips_remaining) + "\nPress Enter here to chip"
 	print(holder.held_item.attributes)
 
 

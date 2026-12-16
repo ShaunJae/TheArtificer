@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3s1bayaypj68"]
+
+[ext_resource type="AudioStream" uid="uid://bsnkhluhiv8ys" path="res://sounds/sfx/steps_shop_mini_1.ogg" id="1_itrdm"]
+
+[node name="ItemSound" type="AudioStreamPlayer3D" unique_id=266056132]
+stream = ExtResource("1_itrdm")

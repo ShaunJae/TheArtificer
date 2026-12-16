@@ -1,5 +1,9 @@
 class_name Station extends Interactable
 
+@onready var audio_player : AudioStreamPlayer3D = $StationSound
+
+func play_sound():
+	audio_player.play()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -7,6 +7,7 @@ class_name WandStation extends Station
 
 func combine_items():
 	if stick_holder.held_item != null and gem_holder.held_item != null:
+		audio_player.play()
 		stick_holder.held_item.queue_free()
 		gem_holder.held_item.queue_free()
 		var new_wand : Item = wand_scene.instantiate()

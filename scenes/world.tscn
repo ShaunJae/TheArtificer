@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://dsnqosttsvgxh" path="res://scenes/scroll_holder.tscn" id="7_i7141"]
 [ext_resource type="PackedScene" uid="uid://dlvvdykut0ny7" path="res://Test/Objs/table.blend" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://o3l46wva082p" path="res://Test/Objs/outside.blend" id="11_e3hyu"]
+[ext_resource type="AudioStream" uid="uid://b8awg1qcmt5s" path="res://sounds/music/deuslower-medieval-ambient-236809.mp3" id="12_jhx03"]
+[ext_resource type="Script" uid="uid://b3gkd60qwgetc" path="res://scripts/music.gd" id="13_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://bibipoq0e0ypv" path="res://Test/Textures/bush.png" id="14_o8fc1"]
 
 [sub_resource type="Environment" id="Environment_2jd3u"]
 background_mode = 2
@@ -47,6 +50,12 @@ collision_mask = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30000007, -0.05000019)
 shape = SubResource("BoxShape3D_2jd3u")
 
+[node name="Label3D" type="Label3D" parent="Lectern" unique_id=151098551]
+transform = Transform3D(1, 0, 0, 0, 0.94684374, 0.32169384, 0, -0.32169384, 0.94684374, 4.1909516e-09, 0.15015003, 0.35028487)
+text = "Press E to
+buy items"
+font_size = 16
+
 [node name="storage" parent="." unique_id=1560145987 instance=ExtResource("4_k0juu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 6.3)
 
@@ -66,13 +75,13 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.50
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, 0.20000005, 6.2000003)
 
 [node name="ScrollHolder1" parent="." unique_id=345472392 instance=ExtResource("7_i7141")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 1.1329074)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 2.3614793)
 
 [node name="ScrollHolder2" parent="." unique_id=1952731752 instance=ExtResource("7_i7141")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 1.8329074)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 3.0614793)
 
 [node name="ScrollHolder3" parent="." unique_id=1614360006 instance=ExtResource("7_i7141")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 2.5329075)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.95, 2.0549867, 3.7614794)
 
 [node name="table" parent="." unique_id=177171839 instance=ExtResource("8_4mrxx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.4, 0, 0.7)
@@ -93,3 +102,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19084358, 0, -9.901184)
 transform = Transform3D(0.64665174, 0.6504142, -0.39850068, 0.2850163, 0.2785608, 0.91715294, 0.70753604, -0.7066578, -0.005246781, 0, 11.425439, 0)
 light_energy = 0.67
 shadow_enabled = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=354491273]
+stream = ExtResource("12_jhx03")
+autoplay = true
+script = ExtResource("13_o8fc1")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=113985967]
+transform = Transform3D(4.065978, 0, 1.9281653, 0, 4.5, 0, -1.9281653, 0, 4.065978, -5.7704186, 1.4764016, -8.790149)
+modulate = Color(0.63375676, 0.6337568, 0.63375676, 1)
+texture_filter = 2
+texture = ExtResource("14_o8fc1")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1547573804]
+transform = Transform3D(4.332933, 0, 1.2147808, 0, 4.5, 0, -1.2147808, 0, 4.332933, -7.192022, 1.8150759, -9.322668)
+modulate = Color(0.78775924, 0.78775924, 0.78775924, 1)
+texture_filter = 2
+texture = ExtResource("14_o8fc1")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1874835365]
+transform = Transform3D(4.415328, 0, -0.8688357, 0, 4.5, 0, 0.8688357, 0, 4.415328, -7.4381413, 1.3184078, -9.002912)
+texture_filter = 2
+texture = ExtResource("14_o8fc1")
+
+[connection signal="finished" from="AudioStreamPlayer" to="AudioStreamPlayer" method="_on_finished"]

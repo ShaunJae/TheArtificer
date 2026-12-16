@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://56cxl2h3att0" path="res://Test/Objs/chip_station.blend" id="1_4bmmj"]
 [ext_resource type="Script" uid="uid://jt8k2frojkw3" path="res://scenes/chip_station.gd" id="1_7hhq2"]
 [ext_resource type="Script" uid="uid://c6vcmti60rio1" path="res://scripts/holder.gd" id="2_7hhq2"]
+[ext_resource type="PackedScene" uid="uid://2cthroeiqceq" path="res://scenes/station_sound.tscn" id="4_q6xw2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
 size = Vector3(0.8, 0.7, 0.4)
@@ -48,8 +49,9 @@ modulate = Color(0.32999998, 0.37466663, 1, 1)
 text = "0"
 
 [node name="Chips" type="Label3D" parent="." unique_id=126489249]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0.16655862, 0.30494913)
-text = "Remaining Chips: 0"
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0.18591245, 0.34535533)
+text = "Remaining Chips: 0
+Press E here to chip"
 font_size = 18
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=195613790]
@@ -59,3 +61,5 @@ shape = SubResource("BoxShape3D_4lyae")
 [node name="WandStation" type="Label3D" parent="." unique_id=904867754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.2)
 text = "Chip Station"
+
+[node name="StationSound" parent="." unique_id=105249216 instance=ExtResource("4_q6xw2")]

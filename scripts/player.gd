@@ -27,6 +27,7 @@ func _input(event: InputEvent) -> void:
 			if collider != null:
 				if collider is Item and held_item == null:
 					held_item = collider
+					held_item.play_sound()
 					held_item.reparent(hand_position)
 					held_item.rotation = Vector3.ZERO
 					held_item.position = Vector3.ZERO
@@ -41,6 +42,7 @@ func _input(event: InputEvent) -> void:
 				if collider is Holder:
 					if held_item != null and (collider.accepted_item.has(held_item.item_name) or collider.accepted_item.has("any")) and collider.held_item == null:
 						held_item.reparent(collider.place_location)
+						held_item.play_sound()
 						held_item.rotation = Vector3.ZERO
 						held_item.position = Vector3.ZERO
 						collider.held_item = held_item
@@ -49,6 +51,7 @@ func _input(event: InputEvent) -> void:
 					elif held_item == null and collider.held_item != null:
 						collider.held_item.reparent(hand_position)
 						held_item = collider.held_item
+						held_item.play_sound()
 						collider.held_item = null
 						held_item.rotation = Vector3.ZERO
 						held_item.position = Vector3.ZERO
@@ -60,6 +63,7 @@ func _input(event: InputEvent) -> void:
 					if collider is ChipStation:
 						if collider.holder.held_item != null and collider.holder.held_item.chips_remaining > 0:
 							collider.holder.held_item.chip_item()
+							collider.play_sound()
 							collider.update_text()
 					if collider is WandStation:
 						collider.combine_items()

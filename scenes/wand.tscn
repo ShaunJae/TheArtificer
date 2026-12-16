@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy6d2ivb2no15" path="res://scripts/item.gd" id="1_ran2g"]
 [ext_resource type="PackedScene" uid="uid://d1gon6yeq0ana" path="res://Test/Objs/concept_wand.blend" id="2_bsfy4"]
+[ext_resource type="PackedScene" uid="uid://c3s1bayaypj68" path="res://scenes/item_sound.tscn" id="3_bsfy4"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2jd3u"]
 height = 0.90000004
@@ -18,3 +19,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=998119816]
 shape = SubResource("CylinderShape3D_2jd3u")
+
+[node name="ItemSound" parent="." unique_id=266056132 instance=ExtResource("3_bsfy4")]

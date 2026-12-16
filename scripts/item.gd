@@ -1,9 +1,13 @@
 class_name Item extends Interactable
 
 @export var item_name : String = "item"
+@onready var audio_player : AudioStreamPlayer3D = $ItemSound
 
 var attributes : Array[float] = [0.5, 0.5, 0.5]
 var chips_remaining : int = 3
+
+func play_sound():
+	audio_player.play(0.3)
 
 func _ready() -> void:
 	var desire : float = 1

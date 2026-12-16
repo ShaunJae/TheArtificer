@@ -5,6 +5,10 @@ class_name Person extends Interactable
 
 @onready var money_popup : PackedScene = preload("res://scenes/money_notif.tscn")
 
+@onready var audio_player : AudioStreamPlayer3D = $AudioStreamPlayer3D
+
+@onready var hats : Array[Node3D] = [$Hats/hat1, $Hats/hat2]
+
 var goal_position : Node3D = null
 
 var attributes : Array[float] = [0.5, 0.5, 0.5]
@@ -14,6 +18,8 @@ var wants = "wand"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if randf() > 0.6:
+		hats.pick_random().visible = true
 	new_goal(Global.shop_counter)
 	is_moving = true
 	var rand_chance = randf()
@@ -63,12 +69,13 @@ func calc_gold_multiplier(item : Item):
 func take_item(item : Item) -> bool:
 	if item.item_name == wants:
 		text_bubble.write_text("Thanks heres some gold!")
+		audio_player.play()
 		var money_amount : int 
 		if wants == "gem":
 			money_amount = round(randi_range(3,5) * calc_gold_multiplier(item))
 			Global.change_coins(money_amount) #4 cost
 		if wants == "wand":
-			money_amount = round(randi_range(5,7) * calc_gold_multiplier(item))
+			money_amount = round(randi_range(6,8) * calc_gold_multiplier(item))
 			Global.change_coins(money_amount) #6 cost
 		if wants == "scroll":
 			money_amount = randi_range(6,14)

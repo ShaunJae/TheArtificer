@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy6d2ivb2no15" path="res://scripts/item.gd" id="1_mpwtx"]
 [ext_resource type="PackedScene" uid="uid://5chty0qcldhh" path="res://Test/Objs/gem.blend" id="2_bhq7q"]
+[ext_resource type="PackedScene" uid="uid://c3s1bayaypj68" path="res://scenes/item_sound.tscn" id="3_bhq7q"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d4gjo"]
 radius = 0.15
@@ -18,3 +19,5 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1852228267]
 shape = SubResource("SphereShape3D_d4gjo")
+
+[node name="ItemSound" parent="." unique_id=266056132 instance=ExtResource("3_bhq7q")]

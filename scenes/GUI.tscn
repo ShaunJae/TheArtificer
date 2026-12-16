@@ -311,7 +311,9 @@ Use your shelves and racks for storage of purchased items.
 
 WASD to move
 E to interact (pickup, shop, give)
-TAB to release mouse"
+TAB to release mouse
+ESC to pause"
+scroll_active = false
 
 [node name="Label2" type="Label" parent="Intro/MarginContainer/VBoxContainer" unique_id=1031629081]
 layout_mode = 2
@@ -394,7 +396,103 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_hywd1")
 
+[node name="Pause" type="PanelContainer" parent="." unique_id=1042113984]
+visible = false
+custom_minimum_size = Vector2(350, 307.2)
+layout_mode = 0
+offset_left = 401.0
+offset_top = 170.4
+offset_right = 751.0
+offset_bottom = 477.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Pause" unique_id=377215393]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/MarginContainer" unique_id=146829409]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause/MarginContainer/VBoxContainer" unique_id=547249200]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Pause/MarginContainer/VBoxContainer" unique_id=1057752951]
+layout_mode = 2
+size_flags_vertical = 3
+text = "WASD to move
+E to interact
+Tab to focus / unfocus cursor
+Escape to pause / unpause"
+
+[node name="Credits" type="Button" parent="Pause/MarginContainer/VBoxContainer" unique_id=791555683]
+layout_mode = 2
+text = "Credits"
+
+[node name="Resume" type="Button" parent="Pause/MarginContainer/VBoxContainer" unique_id=1225413684]
+layout_mode = 2
+text = "Resume
+"
+
+[node name="Quit" type="Button" parent="Pause/MarginContainer/VBoxContainer" unique_id=553867596]
+layout_mode = 2
+text = "Quit
+
+"
+
+[node name="Credits" type="PanelContainer" parent="." unique_id=783688294]
+visible = false
+custom_minimum_size = Vector2(350, 307.2)
+layout_mode = 0
+offset_left = 401.0
+offset_top = 170.4
+offset_right = 751.0
+offset_bottom = 477.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Credits" unique_id=1061866120]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/MarginContainer" unique_id=1155878624]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Credits/MarginContainer/VBoxContainer" unique_id=81368405]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Credits/MarginContainer/VBoxContainer" unique_id=440937420]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Made by Shaun Jaeschke
+
+Music by DeusLower on pixabay
+SFX by jelyqs on itch.io
+
+
+
+
+
+Escape to return"
+
 [connection signal="pressed" from="Shop/VBoxContainer/Gem/MarginContainer3/Button" to="." method="add_gem"]
 [connection signal="pressed" from="Shop/VBoxContainer/Wand/MarginContainer3/Button" to="." method="add_wand"]
 [connection signal="pressed" from="Shop/VBoxContainer/Scroll Purchase/MarginContainer3/Button" to="." method="add_scroll"]
 [connection signal="pressed" from="Shop/VBoxContainer/Button" to="." method="send_order"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

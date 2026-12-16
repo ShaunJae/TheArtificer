@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bflcydcluvf3i" path="res://scenes/wand_station.gd" id="1_uluo7"]
 [ext_resource type="Script" uid="uid://c6vcmti60rio1" path="res://scripts/holder.gd" id="2_uluo7"]
 [ext_resource type="PackedScene" uid="uid://dlf4epui33fh" path="res://Test/Objs/wand_station.blend" id="3_uwpto"]
+[ext_resource type="PackedScene" uid="uid://2cthroeiqceq" path="res://scenes/station_sound.tscn" id="4_rr4gy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jd3u"]
 size = Vector3(0.8, 0.4, 0.3)
@@ -54,10 +55,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.099999994, 0
 shape = SubResource("BoxShape3D_4lyae")
 
 [node name="Button" type="Label3D" parent="." unique_id=486137185]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.1, 0.3)
-text = "Combine Stick & Gem"
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.166932, 0.34916854)
+text = "Combine Stick & Gem
+Press Enter here"
 font_size = 24
 
 [node name="WandStation" type="Label3D" parent="." unique_id=1302685290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.2)
 text = "Wand Station"
+
+[node name="WandStation2" type="Label3D" parent="." unique_id=878796494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16070026, 0.29267937, -0.18917166)
+text = "Stick slot"
+font_size = 16
+
+[node name="WandStation3" type="Label3D" parent="." unique_id=1009567061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492328, 0.29267937, -0.18917166)
+text = "Gem slot"
+font_size = 16
+
+[node name="StationSound" parent="." unique_id=105249216 instance=ExtResource("4_rr4gy")]

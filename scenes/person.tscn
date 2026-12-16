@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://b1ipkpu7nxy0i" path="res://scripts/person.gd" id="1_jf287"]
 [ext_resource type="PackedScene" uid="uid://cc3nwl3ajsmha" path="res://Test/Objs/person.blend" id="2_h4n5y"]
 [ext_resource type="PackedScene" uid="uid://cavnfrbd0v2jx" path="res://scenes/text_bubble.tscn" id="3_8487m"]
+[ext_resource type="AudioStream" uid="uid://bcu6iycqra7ho" path="res://sounds/sfx/bag_mini_1.ogg" id="4_h4n5y"]
+[ext_resource type="PackedScene" uid="uid://bmeglnmqppuh7" path="res://Test/Objs/hat1.blend" id="5_pfaeq"]
+[ext_resource type="PackedScene" uid="uid://dhk28sd6xe5ge" path="res://Test/Objs/hat2.blend" id="6_2jjoq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_jf287"]
 viewport_path = NodePath("SubViewport")
@@ -44,6 +47,17 @@ shape = SubResource("BoxShape3D_2jd3u")
 [node name="LeaveLimer" type="Timer" parent="." unique_id=1101418147]
 wait_time = 2.0
 one_shot = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2047316511]
+stream = ExtResource("4_h4n5y")
+
+[node name="Hats" type="Node3D" parent="." unique_id=1908619732]
+
+[node name="hat1" parent="Hats" unique_id=2016042336 instance=ExtResource("5_pfaeq")]
+visible = false
+
+[node name="hat2" parent="Hats" unique_id=1352894771 instance=ExtResource("6_2jjoq")]
+visible = false
 
 [connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
 [connection signal="timeout" from="LeaveLimer" to="." method="_on_leave_limer_timeout"]

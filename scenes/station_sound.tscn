@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2cthroeiqceq"]
+
+[ext_resource type="AudioStream" uid="uid://m2k2jeddkclw" path="res://sounds/sfx/beep_mini_1.ogg" id="1_td33b"]
+
+[node name="StationSound" type="AudioStreamPlayer3D" unique_id=105249216]
+stream = ExtResource("1_td33b")

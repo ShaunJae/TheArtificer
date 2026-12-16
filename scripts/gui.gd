@@ -1,6 +1,8 @@
 class_name GUI extends Control
 
 @onready var shop : Control = $Shop
+@onready var pause : Control = $Pause
+@onready var credits : Control = $Credits
 
 func show_gameover():
 	$Gameover.visible = true
@@ -44,7 +46,18 @@ func set_shop_state(state : bool):
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.keycode == KEY_ESCAPE and event.is_released():
-			set_shop_state(false)
+			if shop.visible == true:
+				set_shop_state(false)
+			elif credits.visible:
+				credits.visible = false
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			else:
+				if pause.visible:
+					pause.visible = false
+					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				else:
+					pause.visible = true
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		if event.keycode == KEY_E and event.is_released() and $Intro.visible:
 			$Intro.visible = false
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -86,3 +99,18 @@ func send_order() -> void:
 	if total_cost != 0:
 		Global.order_materials(order, total_cost)
 	set_shop_state(false)
+
+
+func _on_quit_pressed() -> void:
+	pause.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_resume_pressed() -> void:
+	pause.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_credits_pressed() -> void:
+	credits.visible = true
+	pause.visible = false

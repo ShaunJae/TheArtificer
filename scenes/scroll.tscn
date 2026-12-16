@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy6d2ivb2no15" path="res://scripts/item.gd" id="1_rn5nb"]
 [ext_resource type="PackedScene" uid="uid://dch5e0emj2f8h" path="res://Test/Objs/scroll.blend" id="2_rn5nb"]
+[ext_resource type="PackedScene" uid="uid://c3s1bayaypj68" path="res://scenes/item_sound.tscn" id="3_yjc77"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dwn6t"]
 size = Vector3(0.45, 0.6, 0.1)
@@ -17,3 +18,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27819744, 0)
 shape = SubResource("BoxShape3D_dwn6t")
 
 [node name="scroll" parent="." unique_id=143369602 instance=ExtResource("2_rn5nb")]
+
+[node name="ItemSound" parent="." unique_id=266056132 instance=ExtResource("3_yjc77")]

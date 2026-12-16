@@ -26,3 +26,5 @@ transform = Transform3D(0.8832709, 0.36974174, 0.28831092, -0.40443927, 0.911915
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1799880456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_2jd3u")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=994164387]
